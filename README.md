@@ -7,3 +7,7 @@
 ### PUT Komik
 
 ### DELETE Komik
+
+
+
+Deployed at Vercel
