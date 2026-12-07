@@ -1,5 +1,5 @@
 const db = require("../models");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const User = db.User;
@@ -74,6 +74,12 @@ async function login(req,res) {
             });
         }
 
+        if (!process.env.JWT_SECRET) {
+            return res.status(500).json({
+                message: "JWT_SECRET belum dikonfigurasi pada environment variables."
+            });
+        }
+
         const token = jwt.sign(
             {
                 id: user.id,
@@ -81,7 +87,7 @@ async function login(req,res) {
             },
             process.env.JWT_SECRET,
             {
-                expiresIn: process.env.JWT_EXPIRES
+                expiresIn: process.env.JWT_EXPIRES || "1d"
             }
         );
 
